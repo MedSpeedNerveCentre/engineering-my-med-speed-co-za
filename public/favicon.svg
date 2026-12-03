@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MedSpeed">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071424"/>
+      <stop offset="1" stop-color="#0B2038"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7BE6FF"/>
+      <stop offset="1" stop-color="#1E6BFF"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)" />
+  <g filter="url(#glow)" fill="url(#cross)">
+    <rect x="25" y="11" width="14" height="42" rx="5" />
+    <rect x="11" y="25" width="42" height="14" rx="5" />
+  </g>
+  <path
+    d="M13 32h7l3-7 4 14 3-9 4 2h8"
+    fill="none"
+    stroke="#F2FCFF"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
