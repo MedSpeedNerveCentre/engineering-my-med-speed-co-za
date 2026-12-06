@@ -12,7 +12,7 @@ import { UserPlus, Mail, Lock, Loader2 } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
-import { toast } from "@/components/ui/use-toast";
+
 import { safeReturnTo } from "@/lib/authReturnTo";
 
 // On a private app a new address becomes an access request: the proven code confirms it for the owner.
@@ -37,11 +37,15 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [showOtp, setShowOtp] = useState(false);
   const [otpCode, setOtpCode] = useState("");
+  const [resendNotice, setResendNotice] = useState("");
   const [mfaChallenge, setMfaChallenge] = useState(null);
   const [accessRequested, setAccessRequested] = useState(false);
   // Kept once the code is spent, so a failed submit retries only the submit.
   const [confirmationToken, setConfirmationToken] = useState(null);
   const loginPath = "/login" + (safeReturnTo() !== "/" ? "?returnTo=" + encodeURIComponent(safeReturnTo()) : "");
+  // The landing page's Organisation option arrives with ?type=organisation.
+  const isOrganisation =
+    new URLSearchParams(window.location.search).get("type") === "organisation";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -97,10 +101,7 @@ export default function Register() {
     setConfirmationToken(null);
     try {
       await base44.auth.resendOtp(email);
-      toast({
-        title: "Code sent",
-        description: "Check your email for the new code.",
-      });
+      setResendNotice("Code sent. Check your email for the new code.");
     } catch (err) {
       setError(err.message || "Failed to resend code");
     }
@@ -136,6 +137,7 @@ export default function Register() {
             {error}
           </div>
         )}
+        {resendNotice && <p role="status" className="mb-4 text-center text-sm text-muted-foreground">{resendNotice}</p>}
         <div className="flex justify-center mb-6">
           <InputOTP
             maxLength={6}
@@ -181,8 +183,12 @@ export default function Register() {
   return (
     <AuthLayout
       icon={UserPlus}
-      title="Create your account"
-      subtitle="Sign up to get started"
+      title={isOrganisation ? "Register your organisation" : "Create your account"}
+      subtitle={
+        isOrganisation
+          ? "One account for your team, its clinicians and its care"
+          : "Sign up to get started"
+      }
       footer={
         <>
           Already have an account?{" "}
