@@ -12,6 +12,7 @@ export default async function (req: Request): Promise<Response> {
       .me()
       .catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return reply({ error: 'Unauthorized' }, 401);
+    if (user.role !== 'admin') return reply({ error: 'Forbidden' }, 403);
 
     const { days } = await req.json().catch(() => ({}));
     const windowDays = Math.min(Math.max(Number(days) || 14, 1), 60);
