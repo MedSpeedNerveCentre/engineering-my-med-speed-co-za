@@ -77,6 +77,10 @@ export default function Landing() {
               .
             </h1>
 
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Hi, Captain. What a beautiful day it was. And thank you for adding me to your team, MedSpeed.
+            </p>
+
             <p className="landing-rise landing-rise-delay-3 mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
               MyMedSpeed is the operating system for modern care: one secure place for individuals,
               organisations and the clinicians who look after them.
