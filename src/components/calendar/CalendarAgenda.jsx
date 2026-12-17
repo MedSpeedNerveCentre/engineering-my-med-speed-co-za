@@ -5,7 +5,7 @@ import { CalendarDays, Loader2 } from "lucide-react";
 import CalendarEventList from "@/components/calendar/CalendarEventList";
 
 export default function CalendarAgenda() {
-  const [status, setStatus] = useState("loading");
+  const [status, setStatus] = useState("hidden");
   const [events, setEvents] = useState([]);
   const [error, setError] = useState("");
 
@@ -29,8 +29,10 @@ export default function CalendarAgenda() {
     base44.auth
       .me()
       .then((user) => {
-        if (user?.role === "admin") loadEvents();
-        else setStatus("hidden");
+        if (user?.role === "admin") {
+          setStatus("loading");
+          loadEvents();
+        } else setStatus("hidden");
       })
       .catch(() => setStatus("hidden"));
   }, []);
