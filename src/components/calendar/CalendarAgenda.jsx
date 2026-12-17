@@ -17,7 +17,7 @@ export default function CalendarAgenda() {
     } catch (err) {
       const code = err?.response?.status;
       if (code === 409) setStatus("disconnected");
-      else if (code === 401) setStatus("signedOut");
+      else if (code === 401 || code === 403) setStatus("hidden");
       else {
         setError(err?.response?.data?.error || "Could not load your calendar.");
         setStatus("error");
@@ -26,11 +26,16 @@ export default function CalendarAgenda() {
   };
 
   useEffect(() => {
-    base44.auth.isAuthenticated().then((authed) => {
-      if (authed) loadEvents();
-      else setStatus("signedOut");
-    });
+    base44.auth
+      .me()
+      .then((user) => {
+        if (user?.role === "admin") loadEvents();
+        else setStatus("hidden");
+      })
+      .catch(() => setStatus("hidden"));
   }, []);
+
+  if (status === "hidden") return null;
 
   return (
     <section className="mt-12 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
@@ -48,15 +53,6 @@ export default function CalendarAgenda() {
       {status === "loading" && (
         <div className="flex justify-center py-6">
           <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
-        </div>
-      )}
-
-      {status === "signedOut" && (
-        <div className="space-y-3 py-2">
-          <p className="text-sm text-slate-500">Sign in to see the calendar here.</p>
-          <Button onClick={() => base44.auth.redirectToLogin()} className="h-10 rounded-xl bg-slate-900 hover:bg-slate-800">
-            Sign in
-          </Button>
         </div>
       )}
 
