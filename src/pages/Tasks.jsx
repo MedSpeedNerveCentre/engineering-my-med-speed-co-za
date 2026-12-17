@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Base44Logo } from "@/components/Base44Logo";
-import CalendarAgenda from "@/components/calendar/CalendarAgenda";
 import { Plus, Trash2 } from "lucide-react";
 
 const Task = base44.entities.Task;
@@ -131,8 +130,6 @@ export default function Tasks() {
             ))
           )}
         </div>
-
-        <CalendarAgenda />
 
         {/* Footer */}
         {completedCount > 0 && (
