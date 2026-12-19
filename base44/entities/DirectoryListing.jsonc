@@ -1,0 +1,119 @@
+{
+  "name": "DirectoryListing",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Practitioner or practice name"
+    },
+    "profession": {
+      "type": "string",
+      "description": "e.g. General Practitioner, Clinical Psychologist"
+    },
+    "specialty": {
+      "type": "string",
+      "enum": [
+        "General Practice",
+        "Cardiology",
+        "Paediatrics",
+        "Mental Health",
+        "Dentistry",
+        "Physiotherapy",
+        "Pharmacy",
+        "Diagnostics",
+        "Allied Health",
+        "Women's Health"
+      ],
+      "enumColors": [
+        "blue",
+        "red",
+        "pink",
+        "purple",
+        "gray",
+        "green",
+        "yellow",
+        "blue",
+        "green",
+        "pink"
+      ]
+    },
+    "organisation": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "province": {
+      "type": "string",
+      "enum": [
+        "Gauteng",
+        "Western Cape",
+        "KwaZulu-Natal",
+        "Eastern Cape",
+        "Free State",
+        "Limpopo",
+        "Mpumalanga",
+        "North West",
+        "Northern Cape"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink",
+        "red",
+        "blue",
+        "green",
+        "gray"
+      ]
+    },
+    "bio": {
+      "type": "string"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modalities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accepting_new": {
+      "type": "boolean",
+      "default": true
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name",
+    "profession",
+    "specialty",
+    "province"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

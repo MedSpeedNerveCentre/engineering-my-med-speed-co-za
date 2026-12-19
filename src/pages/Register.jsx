@@ -15,6 +15,9 @@ import GoogleIcon from "@/components/GoogleIcon";
 
 import { safeReturnTo } from "@/lib/authReturnTo";
 
+// Public sign-up stays closed while the preview is restricted; accounts come by invitation.
+const REGISTRATION_OPEN = false;
+
 // On a private app a new address becomes an access request: the proven code confirms it for the owner.
 async function submitAccessRequest(confirmationToken) {
   if (!/^[a-f0-9]{24}$/i.test(appParams.appId)) throw new Error("Invalid app ID");
@@ -46,6 +49,35 @@ export default function Register() {
   // The landing page's Organisation option arrives with ?type=organisation.
   const isOrganisation =
     new URLSearchParams(window.location.search).get("type") === "organisation";
+
+  if (!REGISTRATION_OPEN) {
+    return (
+      <AuthLayout
+        icon={Lock}
+        title="Registration is closed"
+        subtitle="MyMedSpeed is in a restricted private preview. Accounts are created by invitation only."
+      >
+        <div className="space-y-4">
+          <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
+            There is no public sign-up while the preview is restricted. Request an invitation and
+            the MedSpeed team will review it, or sign in if you already have an account.
+          </div>
+          <Link
+            to="/access"
+            className="flex h-12 w-full items-center justify-center rounded-md bg-slate-900 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+          >
+            Request an invitation
+          </Link>
+          <Link
+            to={loginPath}
+            className="flex h-12 w-full items-center justify-center rounded-md border border-border text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            Sign in
+          </Link>
+        </div>
+      </AuthLayout>
+    );
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
