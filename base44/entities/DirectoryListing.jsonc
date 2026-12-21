@@ -90,6 +90,19 @@
     "verified": {
       "type": "boolean",
       "default": false
+    },
+    "audience": {
+      "type": "string",
+      "description": "Who this listing is for: an individual seeking care, or an organisation seeking a partner service",
+      "enum": [
+        "individual",
+        "organisation"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "individual"
     }
   },
   "required": [

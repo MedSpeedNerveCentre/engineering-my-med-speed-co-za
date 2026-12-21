@@ -3,7 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 import { SPECIALTIES } from "@/lib/directoryData";
 
-export default function DirectorySearchBar({ initialQuery = "", initialSpecialty = "all" }) {
+export default function DirectorySearchBar({
+  initialQuery = "",
+  initialSpecialty = "all",
+  audience = "all",
+}) {
   const navigate = useNavigate();
   const [query, setQuery] = useState(initialQuery);
   const [specialty, setSpecialty] = useState(initialSpecialty || "all");
@@ -13,6 +17,7 @@ export default function DirectorySearchBar({ initialQuery = "", initialSpecialty
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
     if (specialty !== "all") params.set("specialty", specialty);
+    if (audience && audience !== "all") params.set("audience", audience);
     const search = params.toString();
     navigate(`/directory${search ? `?${search}` : ""}`);
   };

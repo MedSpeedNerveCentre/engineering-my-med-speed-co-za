@@ -5,6 +5,7 @@ import Image from "@/components/ui/image";
 import DirectorySearchBar from "@/components/directory/DirectorySearchBar";
 import DirectoryCard from "@/components/directory/DirectoryCard";
 import TrustFilterRow from "@/components/directory/TrustFilterRow";
+import AudienceSwitch from "@/components/directory/AudienceSwitch";
 import { PROVINCES, SPECIALTIES } from "@/lib/directoryData";
 import { Loader2, X } from "lucide-react";
 
@@ -19,6 +20,7 @@ export default function Directory() {
   const province = searchParams.get("province") || "all";
   const verified = searchParams.get("verified") === "1";
   const acceptingNew = searchParams.get("accepting") === "1";
+  const audience = searchParams.get("audience") || "all";
 
   const [items, setItems] = useState([]);
   const [cursor, setCursor] = useState(null);
@@ -43,8 +45,9 @@ export default function Directory() {
     if (province !== "all") next.province = province;
     if (verified) next.verified = true;
     if (acceptingNew) next.accepting_new = true;
+    if (audience !== "all") next.audience = audience;
     return next;
-  }, [q, specialty, province, verified, acceptingNew]);
+  }, [q, specialty, province, verified, acceptingNew, audience]);
 
   useEffect(() => {
     let active = true;
@@ -103,7 +106,7 @@ export default function Directory() {
   };
 
   const activeFilters =
-    q || specialty !== "all" || province !== "all" || verified || acceptingNew;
+    q || specialty !== "all" || province !== "all" || verified || acceptingNew || audience !== "all";
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-10">
@@ -133,10 +136,12 @@ export default function Directory() {
           key={`${q}|${specialty}`}
           initialQuery={q}
           initialSpecialty={specialty}
+          audience={audience}
         />
       </div>
 
-      <div className="mt-5">
+      <div className="mt-5 space-y-3">
+        <AudienceSwitch value={audience} onChange={(value) => setFilter("audience", value)} />
         <TrustFilterRow
           verified={verified}
           acceptingNew={acceptingNew}

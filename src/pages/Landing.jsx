@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Lock } from "lucide-react";
 import Image from "@/components/ui/image";
 import DirectorySearchBar from "@/components/directory/DirectorySearchBar";
+import EntryDoors from "@/components/landing/EntryDoors";
 import ModuleCard from "@/components/ecosystem/ModuleCard";
 import Organogram from "@/components/ecosystem/Organogram";
 import PreviewNotice from "@/components/site/PreviewNotice";
@@ -35,40 +36,6 @@ export default function Landing() {
             MyMedSpeed is the operating system for modern care: one secure place for individuals,
             organisations and the clinicians who look after them.
           </p>
-
-          <div className="landing-rise landing-rise-delay-4 mt-6">
-            <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
-              Search the Healthcare E-Directory
-            </p>
-            <DirectorySearchBar />
-            <div className="mt-3 flex flex-wrap gap-2">
-              {QUICK_SPECIALTIES.map((specialty) => (
-                <Link
-                  key={specialty}
-                  to={`/directory?specialty=${encodeURIComponent(specialty)}`}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-cyan-300/40 hover:text-white"
-                >
-                  {specialty}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="landing-rise landing-rise-delay-5 mt-6 flex flex-col gap-2 sm:flex-row">
-            <Link
-              to="/directory"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-300"
-            >
-              Explore the directory
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/access"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-300/50 hover:bg-white/5 hover:text-white"
-            >
-              Request an invitation
-            </Link>
-          </div>
         </div>
 
         <div className="landing-rise landing-rise-delay-4 relative overflow-hidden rounded-3xl border border-white/10">
@@ -89,6 +56,40 @@ export default function Landing() {
               Browsing is open to invited preview users. AI Coach and MedSpeedGO stay private.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="landing-rise landing-rise-delay-4 mt-10 sm:mt-14"
+        aria-labelledby="doors-heading"
+      >
+        <h2 id="doors-heading" className="font-display text-xl font-semibold text-white sm:text-2xl">
+          Choose your door
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+          Tell us which side you are coming from. Each door opens the Healthcare E-Directory
+          filtered for that audience.
+        </p>
+        <div className="mt-5">
+          <EntryDoors />
+        </div>
+      </section>
+
+      <section className="landing-rise landing-rise-delay-5 mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:mt-10 sm:p-6">
+        <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
+          Or search every provider
+        </p>
+        <DirectorySearchBar />
+        <div className="mt-3 flex flex-wrap gap-2">
+          {QUICK_SPECIALTIES.map((specialty) => (
+            <Link
+              key={specialty}
+              to={`/directory?specialty=${encodeURIComponent(specialty)}`}
+              className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-cyan-300/40 hover:text-white"
+            >
+              {specialty}
+            </Link>
+          ))}
         </div>
       </section>
 
