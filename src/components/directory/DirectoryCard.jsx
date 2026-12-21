@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, BadgeCheck, MapPin } from "lucide-react";
 
 function initials(name = "") {
   return name
@@ -26,12 +26,18 @@ export default function DirectoryCard({ listing }) {
         <span className="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-400/15 text-sm font-semibold text-cyan-100">
           {initials(listing.name)}
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h3 className="truncate font-display text-base font-semibold text-white">
             {listing.name}
           </h3>
           <p className="truncate text-sm text-slate-400">{listing.profession}</p>
         </div>
+        {listing.verified && (
+          <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-cyan-100">
+            <BadgeCheck className="h-3 w-3" aria-hidden="true" />
+            Verified
+          </span>
+        )}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px]">

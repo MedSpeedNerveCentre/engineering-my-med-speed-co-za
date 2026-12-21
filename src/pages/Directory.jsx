@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import Image from "@/components/ui/image";
 import DirectorySearchBar from "@/components/directory/DirectorySearchBar";
 import DirectoryCard from "@/components/directory/DirectoryCard";
+import TrustFilterRow from "@/components/directory/TrustFilterRow";
 import { PROVINCES, SPECIALTIES } from "@/lib/directoryData";
 import { Loader2, X } from "lucide-react";
 
@@ -16,6 +17,8 @@ export default function Directory() {
   const q = searchParams.get("q") || "";
   const specialty = searchParams.get("specialty") || "all";
   const province = searchParams.get("province") || "all";
+  const verified = searchParams.get("verified") === "1";
+  const acceptingNew = searchParams.get("accepting") === "1";
 
   const [items, setItems] = useState([]);
   const [cursor, setCursor] = useState(null);
@@ -38,8 +41,10 @@ export default function Directory() {
     }
     if (specialty !== "all") next.specialty = specialty;
     if (province !== "all") next.province = province;
+    if (verified) next.verified = true;
+    if (acceptingNew) next.accepting_new = true;
     return next;
-  }, [q, specialty, province]);
+  }, [q, specialty, province, verified, acceptingNew]);
 
   useEffect(() => {
     let active = true;
@@ -78,6 +83,11 @@ export default function Directory() {
     setSearchParams(next, { replace: true });
   };
 
+  const toggleFlag = (key) => {
+    const active = key === "verified" ? verified : acceptingNew;
+    setFilter(key, active ? null : "1");
+  };
+
   const loadMore = async () => {
     if (!cursor || loadingMore) return;
     setLoadingMore(true);
@@ -92,7 +102,8 @@ export default function Directory() {
     setLoadingMore(false);
   };
 
-  const activeFilters = q || specialty !== "all" || province !== "all";
+  const activeFilters =
+    q || specialty !== "all" || province !== "all" || verified || acceptingNew;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-10">
@@ -125,7 +136,15 @@ export default function Directory() {
         />
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5">
+        <TrustFilterRow
+          verified={verified}
+          acceptingNew={acceptingNew}
+          onToggle={toggleFlag}
+        />
+      </div>
+
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           <button
             type="button"
