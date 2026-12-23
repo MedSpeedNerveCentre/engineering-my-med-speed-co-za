@@ -3,11 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Lock, Menu, X } from "lucide-react";
 import EmblemMark from "@/components/landing/EmblemMark";
 
-const NAV = [
-  { label: "Directory", to: "/directory" },
-  { label: "Ecosystem", to: "/ecosystem" },
-  { label: "Request an invitation", to: "/access" },
-];
+const NAV = [{ label: "Home", to: "/" }];
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -19,7 +15,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur-md">
       <div className="flex items-center justify-center gap-2 bg-cyan-400/10 px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-cyan-100 sm:text-[11px]">
         <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
-        <span>Private preview · Invitation only · Not published</span>
+        <span>MyMedSpeed · In development · Registration not open</span>
       </div>
 
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">

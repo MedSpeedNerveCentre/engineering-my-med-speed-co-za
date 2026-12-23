@@ -3,10 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/lib/AuthContext";
 import SiteLayout from "@/components/site/SiteLayout";
 import Landing from "@/pages/Landing";
-import Directory from "@/pages/Directory";
-import DirectoryProfile from "@/pages/DirectoryProfile";
-import Ecosystem from "@/pages/Ecosystem";
-import RequestAccess from "@/pages/RequestAccess";
+import NotOpen from "@/pages/NotOpen";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import ForgotPassword from "@/pages/ForgotPassword";
@@ -22,10 +19,10 @@ export default function App() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route path="/" element={<Landing />} />
-            <Route path="/directory" element={<Directory />} />
-            <Route path="/directory/:id" element={<DirectoryProfile />} />
-            <Route path="/ecosystem" element={<Ecosystem />} />
-            <Route path="/access" element={<RequestAccess />} />
+            <Route path="/directory" element={<NotOpen />} />
+            <Route path="/directory/:id" element={<NotOpen />} />
+            <Route path="/ecosystem" element={<NotOpen />} />
+            <Route path="/access" element={<NotOpen />} />
           </Route>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

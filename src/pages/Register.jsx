@@ -55,19 +55,13 @@ export default function Register() {
       <AuthLayout
         icon={Lock}
         title="Registration is closed"
-        subtitle="MyMedSpeed is in a restricted private preview. Accounts are created by invitation only."
+        subtitle="MyMedSpeed is in development. Registration is not open yet."
       >
         <div className="space-y-4">
           <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
-            There is no public sign-up while the preview is restricted. Request an invitation and
-            the MedSpeed team will review it, or sign in if you already have an account.
+            Public sign-up is not available through this website. Existing authorised users may sign in.
           </div>
-          <Link
-            to="/access"
-            className="flex h-12 w-full items-center justify-center rounded-md bg-slate-900 text-sm font-medium text-white transition-colors hover:bg-slate-800"
-          >
-            Request an invitation
-          </Link>
+          <Link to="/" className="block text-center text-sm text-primary font-medium hover:underline">Back to MyMedSpeed</Link>
           <Link
             to={loginPath}
             className="flex h-12 w-full items-center justify-center rounded-md border border-border text-sm font-medium text-foreground transition-colors hover:bg-muted"

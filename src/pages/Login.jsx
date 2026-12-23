@@ -55,10 +55,7 @@ export default function Login() {
       subtitle="Log in to your account"
       footer={
         <>
-          Registration is closed during the private preview.{" "}
-          <Link to="/access" className="text-primary font-medium hover:underline">
-            Request an invitation
-          </Link>
+          Public registration is not open through this website. Existing authorised users may sign in.
         </>
       }
     >
