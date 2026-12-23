@@ -29,7 +29,18 @@ async function submitAccessRequest(confirmationToken) {
   }
 }
 
+// Keep the existing registration implementation intact for a future authorised launch.
+// While public registration is held, direct visits reach the closed notice instead.
 export default function Register() {
+  return (
+    <AuthLayout icon={UserPlus} title="Registration is not open yet" subtitle="MyMedSpeed is in development. Existing authorised users may sign in.">
+      <Link to="/login" className="block text-center text-sm text-primary font-medium hover:underline">Sign in</Link>
+      <Link to="/" className="mt-4 block text-center text-sm text-muted-foreground hover:underline">Back to MyMedSpeed</Link>
+    </AuthLayout>
+  );
+}
+
+function RegistrationForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
